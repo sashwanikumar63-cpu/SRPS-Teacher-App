@@ -1,0 +1,60 @@
+name: Build SRPS Teacher App v2 APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Unzip Teacher App v2 and copy google-services.json
+        run: |
+          ZIP_FILE=$(find . -maxdepth 1 -iname 'SchoolTeacherApp_v2*.zip' | head -n 1)
+          if [ -z "$ZIP_FILE" ]; then
+            ZIP_FILE=$(find . -maxdepth 1 -iname 'SchoolTeacherApp*.zip' | sort -V | tail -n 1)
+          fi
+          if [ -z "$ZIP_FILE" ]; then
+            echo "ERROR: SchoolTeacherApp_v2.zip not found in repo root!"
+            exit 1
+          fi
+          echo "Using ZIP: $ZIP_FILE"
+          unzip -o "$ZIP_FILE" -d project_src
+          SRC_DIR=$(find project_src -maxdepth 2 -name 'build.gradle*' -printf '%h\n' | head -n 1)
+
+          if [ -f "google-services (2).json" ]; then
+            GS_FILE="google-services (2).json"
+          else
+            GS_FILE=$(find . -maxdepth 1 -iname 'google-services*.json' | head -n 1)
+          fi
+
+          if [ -z "$GS_FILE" ]; then
+            echo "ERROR: google-services (2).json not found in repo root!"
+            exit 1
+          fi
+          echo "Using Firebase config: $GS_FILE"
+          cp "$GS_FILE" "$SRC_DIR/app/google-services.json"
+          echo "SRC_DIR=$SRC_DIR" >> $GITHUB_ENV
+
+      - name: Setup Gradle & Build Debug APK
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Assemble Debug APK
+        working-directory: ${{ env.SRC_DIR }}
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SRPS-TeacherApp-v2-APK
+          path: ${{ env.SRC_DIR }}/app/build/outputs/apk/debug/app-debug.apk
