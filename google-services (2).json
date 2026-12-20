@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "596627182708",
+    "project_id": "school-managerapp",
+    "storage_bucket": "school-managerapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:596627182708:android:8ce2de745597296533ed21",
+        "android_client_info": {
+          "package_name": "Com.edumanage.pro"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCsTTNvIuEDddKzbKr9Pi71tlwj8I7HmPw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:596627182708:android:bf7af870033fc59833ed21",
+        "android_client_info": {
+          "package_name": "com.edumanage.schoolmanager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCsTTNvIuEDddKzbKr9Pi71tlwj8I7HmPw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:596627182708:android:93570b11a3dcc8aa33ed21",
+        "android_client_info": {
+          "package_name": "com.edumanage.srpsteacher"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCsTTNvIuEDddKzbKr9Pi71tlwj8I7HmPw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
