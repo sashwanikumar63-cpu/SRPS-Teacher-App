@@ -1,4 +1,4 @@
-name: Build SRPS Teacher App v2 APK
+name: Build SRPS Teacher App v3 APK
 
 on:
   push:
@@ -18,14 +18,14 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Unzip Teacher App v2 and copy google-services.json
+      - name: Unzip Teacher App v3 and copy google-services.json
         run: |
-          ZIP_FILE=$(find . -maxdepth 1 -iname 'SchoolTeacherApp_v2*.zip' | head -n 1)
+          ZIP_FILE=$(find . -maxdepth 1 -iname 'SchoolTeacherApp_v3*.zip' | head -n 1)
           if [ -z "$ZIP_FILE" ]; then
             ZIP_FILE=$(find . -maxdepth 1 -iname 'SchoolTeacherApp*.zip' | sort -V | tail -n 1)
           fi
           if [ -z "$ZIP_FILE" ]; then
-            echo "ERROR: SchoolTeacherApp_v2.zip not found in repo root!"
+            echo "ERROR: SchoolTeacherApp_v3.zip not found in repo root!"
             exit 1
           fi
           echo "Using ZIP: $ZIP_FILE"
@@ -56,5 +56,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: SRPS-TeacherApp-v2-APK
+          name: SRPS-TeacherApp-v3-APK
           path: ${{ env.SRC_DIR }}/app/build/outputs/apk/debug/app-debug.apk
